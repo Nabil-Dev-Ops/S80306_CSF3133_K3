@@ -1,0 +1,226 @@
+/* =====================================================
+   Additional Lab Exercise 7 - Problem A
+   EcoKampus Volunteer Day - External CSS
+   Name: Muhammad Nabil Bin Taha (S80306)
+   ===================================================== */
+
+/* ---------- Base (original style, kept) ---------- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f9f4;
+    color: #1f2d1f;
+}
+
+/* Part 2 (No. 5): smooth scrolling for the side navigation links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- Part 2 (No. 5): fixed side navigation ---------- */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    padding: 20px 14px;
+    box-sizing: border-box;
+    background-color: #1b5e20;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.nav-logo {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+}
+
+.nav-logo span {
+    color: #a5d6a7;
+}
+
+.side-nav a {
+    display: block;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.3s ease, padding-left 0.3s ease;
+}
+
+/* Hover effect */
+.side-nav a:hover {
+    background-color: #66bb6a;
+    padding-left: 22px;
+}
+
+/* Push the page content to the right of the navigation */
+.main {
+    margin-left: 200px;
+}
+
+/* ---------- Banner with transparent text ---------- */
+.banner {
+    position: relative;                     /* FIX Error 1: was static */
+}
+
+.banner img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    color: white;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.5);   /* FIX Error 2: was rgb(0, 0, 0) */
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* ---------- Sections ---------- */
+.section {
+    padding: 20px 30px;
+}
+
+.section h2 {
+    color: #1b5e20;
+}
+
+/* ---------- Slideshow ---------- */
+.slideshow {
+    max-width: 800px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.slide {
+    display: none;
+}
+
+.slide img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ---------- Progress bar ---------- */
+.progress-container {
+    max-width: 800px;
+    background: #e0e0e0;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #4caf50;
+    height: 100%;
+    width: 0;
+    transition: width 0.4s ease-in-out;
+}
+
+/* Part 2 (No. 6): percentage text and full message */
+.progress-text {
+    margin: 8px 0;
+    font-weight: bold;
+}
+
+.full-message {
+    margin: 0 0 10px;
+    font-weight: bold;
+    color: #c62828;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #1b5e20;
+}
+
+/* Disabled Join button when registration is full */
+.btn:disabled {
+    background-color: #9e9e9e;
+    cursor: not-allowed;
+}
+
+.btn-reset {
+    background-color: #757575;
+}
+
+.btn-reset:hover {
+    background-color: #424242;
+}
+
+/* ---------- FAQ (collapsible) ---------- */
+.collapsible {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.collapsible:hover {
+    background-color: #1b5e20;
+}
+
+.content {
+    display: none;
+    max-width: 800px;
+    box-sizing: border-box;
+    padding: 10px;
+    background: #f1f1f1;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    padding: 16px 30px;
+    background: #1b5e20;
+    color: #c8e6c9;
+    font-size: 14px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    .side-nav {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+}

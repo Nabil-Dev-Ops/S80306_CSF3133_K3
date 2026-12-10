@@ -1,0 +1,410 @@
+/* =====================================================
+   Additional Lab Exercise 7 - Problem B
+   KampusFit Club Membership Page - External CSS
+   Name: Muhammad Nabil Bin Taha (S80306)
+   ===================================================== */
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling for the side navigation links */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    color: #222222;
+    line-height: 1.6;
+}
+
+/* ---------- 2. Side navigation ---------- */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    padding: 24px 14px;
+    background-color: #1c1c1c;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+.nav-logo {
+    margin: 0 0 28px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: #ffffff;
+}
+
+.nav-logo span {
+    color: #ff7a00;
+}
+
+.side-nav a {
+    display: block;
+    margin-bottom: 10px;
+    padding: 12px 16px;
+    border-left: 4px solid transparent;
+    border-radius: 6px;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease, padding-left 0.3s ease;
+}
+
+/* Hover effect */
+.side-nav a:hover {
+    background-color: #ff7a00;
+    border-left-color: #ffffff;
+    padding-left: 24px;
+}
+
+/* Main content starts after the 200px navigation, so nothing is covered */
+.main {
+    margin-left: 200px;
+}
+
+/* ---------- 1. Transparent image text (banner) ---------- */
+.banner {
+    position: relative;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+/* Semi-transparent overlay in the centre of the banner */
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 560px;
+    padding: 24px 30px;
+    text-align: center;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 10px;
+}
+
+.banner-text h1 {
+    margin: 0 0 6px;
+    font-size: 42px;
+    letter-spacing: 1px;
+}
+
+.banner-text p {
+    margin: 0;
+    font-size: 18px;
+    color: #ffd2a6;
+}
+
+/* ---------- Sections ---------- */
+.section {
+    padding: 50px 40px;
+}
+
+.section-alt {
+    background: #f0f0f0;
+}
+
+.section h2 {
+    margin-top: 0;
+    font-size: 30px;
+    color: #1c1c1c;
+}
+
+.section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin-top: 8px;
+    background: #ff7a00;
+    border-radius: 2px;
+}
+
+.lead {
+    max-width: 700px;
+    font-size: 17px;
+}
+
+/* About section feature boxes */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.feature {
+    padding: 20px;
+    background: #ffffff;
+    border-top: 4px solid #ff7a00;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.feature h3 {
+    margin-top: 0;
+}
+
+/* ---------- 3. Profile card ---------- */
+.profile-card {
+    width: 320px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 30px 24px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Round image */
+.profile-image {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff7a00;
+}
+
+.profile-name {
+    margin: 14px 0 4px;
+    font-size: 21px;
+}
+
+.profile-title {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ff7a00;
+}
+
+.profile-desc {
+    font-size: 14px;
+    color: #666666;
+}
+
+.social-links {
+    margin: 16px 0 20px;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    margin: 0 4px;
+    line-height: 38px;
+    border-radius: 50%;
+    background: #eeeeee;
+    color: #333333;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #ff7a00;
+    color: #ffffff;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: 6px;
+    background: #1c1c1c;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.contact-btn:hover {
+    background: #ff7a00;
+}
+
+/* ---------- 4. Form on image ---------- */
+.join {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.join-bg {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    min-height: 640px;
+    object-fit: cover;
+}
+
+/* Form placed in the centre of the image */
+.form-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    padding: 26px;
+    background-color: rgba(255, 255, 255, 0.93);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.form-container h2 {
+    margin: 0 0 14px;
+    text-align: center;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+    outline: none;
+    border-color: #ff7a00;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #ff7a00;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-container button:hover {
+    background-color: #e06600;
+}
+
+/* ---------- 5. Progress bar ---------- */
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.progress-container {
+    width: 100%;
+    height: 16px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #ff7a00;
+    border-radius: 10px;
+    transition: width 0.4s ease, background 0.4s ease;
+}
+
+/* Green bar when the form is complete */
+.progress-bar.complete {
+    background: #2e7d32;
+}
+
+.progress-message {
+    min-height: 1.4em;
+    margin: 6px 0 12px;
+    font-weight: bold;
+    color: #2e7d32;
+    text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    padding: 16px 40px;
+    background: #1c1c1c;
+    color: #bbbbbb;
+    font-size: 14px;
+}
+
+/* ---------- Media query: screens narrower than 768px ---------- */
+@media (max-width: 768px) {
+    /* Navigation becomes a bar at the top, content is no longer pushed */
+    .side-nav {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 14px;
+        text-align: center;
+    }
+
+    .nav-logo {
+        margin-bottom: 10px;
+    }
+
+    .side-nav a {
+        display: inline-block;
+        margin: 4px;
+        padding: 8px 14px;
+    }
+
+    .side-nav a:hover {
+        padding-left: 14px;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .banner img {
+        height: 300px;
+    }
+
+    .banner-text h1 {
+        font-size: 30px;
+    }
+
+    .section {
+        padding: 36px 20px;
+    }
+
+    /* Form stays readable: it takes 90% of the screen width */
+    .form-container {
+        width: 90%;
+        padding: 20px;
+    }
+}

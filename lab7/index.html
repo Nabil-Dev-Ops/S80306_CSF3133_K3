@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<!--
+    Lab Exercise 7 - Advanced Web Design and Interaction
+    Theme  : Personal Portfolio Homepage
+    Name   : Muhammad Nabil Bin Taha
+    Matric : S80306
+    Course : CSF3133 Web Development (Group K3)
+
+    Components used (Lab 7):
+      1. Transparent Image Text  -> #home (hero)
+      2. Form on Image           -> #join
+      3. Side Navigation         -> <nav class="side-nav">
+      4. Automatic Slideshow     -> #highlights
+      5. Profile Card            -> #about
+      6. Progress Bar            -> page loader, scroll progress, #skills
+      7. Collapsible Section     -> #faq
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabil-Dev-Ops | Personal Portfolio</title>
+    <meta name="description" content="Personal portfolio homepage of Muhammad Nabil Bin Taha, Computer Science student at UMT.">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= PROGRESS BAR 1: page loader ================= -->
+    <div id="loader" class="loader" aria-hidden="true">
+        <div class="loader-box">
+            <p class="loader-logo">&lt;Nabil-Dev-Ops /&gt;</p>
+            <div class="loader-track">
+                <div id="loader-bar" class="loader-bar"></div>
+            </div>
+            <p class="loader-text">Loading <span id="loader-percent">0</span>%</p>
+        </div>
+    </div>
+
+    <!-- ================= PROGRESS BAR 2: reading / scroll progress ================= -->
+    <div class="scroll-progress" aria-hidden="true">
+        <div id="scroll-bar" class="scroll-bar"></div>
+    </div>
+
+    <!-- Hamburger button (only visible on small screens) -->
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side-nav">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- ================= SIDE NAVIGATION ================= -->
+    <nav id="side-nav" class="side-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-brand">
+            <img src="avatar.jpg" alt="" class="nav-avatar">
+            <span>Nabil<b>-Dev-Ops</b></span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+                Home</a></li>
+            <li><a href="#about" class="nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>
+                About</a></li>
+            <li><a href="#highlights" class="nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM5 17l4-5 3 4 2-3 5 4z"/></svg>
+                Highlights</a></li>
+            <li><a href="#skills" class="nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h3V10H4zm6.5 0h3V4h-3zM17 20h3v-7h-3z"/></svg>
+                Skills</a></li>
+            <li><a href="#faq" class="nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2zm1.6-6.4l-.9.9c-.6.6-.7 1-.7 2h-2v-.5c0-1.1.4-1.8 1-2.4l1.2-1.2a1.7 1.7 0 1 0-2.9-1.2H8.3a3.7 3.7 0 1 1 6.3 2.4z"/></svg>
+                FAQ</a></li>
+            <li><a href="#join" class="nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>
+                Join</a></li>
+        </ul>
+
+        <p class="nav-footer">S80306 &bull; CSF3133 K3</p>
+    </nav>
+
+    <!-- Dark layer behind the menu on mobile -->
+    <div id="nav-backdrop" class="nav-backdrop"></div>
+
+    <main class="main">
+
+        <!-- ================= 1. TRANSPARENT IMAGE TEXT (hero) ================= -->
+        <section id="home" class="hero">
+            <img src="hero.jpg" alt="Developer workspace at night with code on the screens" class="hero-bg">
+            <div class="hero-overlay">
+                <p class="hero-hello">Hi, I'm Muhammad Nabil &#128075;</p>
+                <h1>Building the Web,<br>One Line at a Time</h1>
+                <p class="hero-role">I am a <span id="typed-text" class="typed-text">Web Developer</span><span class="cursor" aria-hidden="true">|</span></p>
+                <p class="hero-tagline">Computer Science student at Universiti Malaysia Terengganu, turning ideas into fast, clean and interactive websites.</p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary">About Me</a>
+                    <a href="#join" class="btn btn-ghost">Join Study Group</a>
+                </div>
+            </div>
+            <a href="#about" class="scroll-hint" aria-label="Scroll to About section"><span></span></a>
+        </section>
+
+        <!-- ================= 5. PROFILE CARD (about) ================= -->
+        <section id="about" class="section">
+            <div class="section-head">
+                <p class="eyebrow">About</p>
+                <h2>Who am I?</h2>
+            </div>
+
+            <div class="about-grid">
+                <!-- Profile card -->
+                <article class="profile-card">
+                    <div class="card-cover"></div>
+                    <img src="avatar.jpg" alt="Avatar of Muhammad Nabil" class="profile-image">
+                    <h3 class="profile-name">Muhammad Nabil Bin Taha</h3>
+                    <p class="profile-title">Computer Science Student &amp; Web Developer</p>
+                    <p class="profile-desc">I enjoy building responsive websites with HTML, CSS and JavaScript, and I am always learning something new.</p>
+                    <p class="profile-education">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/></svg>
+                        Universiti Malaysia Terengganu
+                    </p>
+
+                    <!-- Social media icons (inline SVG, no external library needed) -->
+                    <div class="social-links">
+                        <a href="https://github.com/Nabil-Dev-Ops" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg>
+                        </a>
+                        <a href="#join" aria-label="Email">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>
+                        </a>
+                    </div>
+
+                    <a href="#join" class="btn btn-primary contact-btn">Contact Me</a>
+                </article>
+
+                <!-- About text and quick facts -->
+                <div class="about-text">
+                    <p>Assalamualaikum and welcome! I am <strong>Nabil</strong>, a Computer Science student from <strong>Kuala Terengganu</strong>. This homepage brings together everything I learned in the CSF3133 Web Development labs, from basic HTML structure all the way to interactive JavaScript components.</p>
+                    <p>I like clean layouts, readable code and small details that make a website feel smooth. When I am not coding, you can find me at the beach watching the sunset or exploring the rainforests around Terengganu.</p>
+
+                    <ul class="facts">
+                        <li><span class="fact-num">7</span><span class="fact-lbl">Labs completed</span></li>
+                        <li><span class="fact-num">50+</span><span class="fact-lbl">Pages built</span></li>
+                        <li><span class="fact-num">3</span><span class="fact-lbl">Languages</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. AUTOMATIC SLIDESHOW (highlights) ================= -->
+        <section id="highlights" class="section section-alt">
+            <div class="section-head">
+                <p class="eyebrow">Highlights</p>
+                <h2>Places That Inspire Me</h2>
+                <p class="section-sub">Terengganu is home, and it is where most of my ideas come from.</p>
+            </div>
+
+            <div class="slideshow" id="slideshow" role="region" aria-roledescription="carousel" aria-label="Places that inspire me">
+                <div class="slide fade">
+                    <img src="slide1.jpg" alt="Misty rainforest hills with a river at sunrise">
+                    <div class="slide-caption">
+                        <span class="slide-num">01 / 03</span>
+                        <h3>Rainforest Mornings</h3>
+                        <p>Misty hills and quiet rivers, my favourite place to clear my mind.</p>
+                    </div>
+                </div>
+                <div class="slide fade">
+                    <img src="slide2.jpg" alt="Tropical beach with palm trees at sunset">
+                    <div class="slide-caption">
+                        <span class="slide-num">02 / 03</span>
+                        <h3>East Coast Sunsets</h3>
+                        <p>Long walks on the beach after a full day of coding.</p>
+                    </div>
+                </div>
+                <div class="slide fade">
+                    <img src="slide3.jpg" alt="A mosque reflected on a calm river at night">
+                    <div class="slide-caption">
+                        <span class="slide-num">03 / 03</span>
+                        <h3>City Lights by the River</h3>
+                        <p>Kuala Terengganu at blue hour, calm, beautiful and full of history.</p>
+                    </div>
+                </div>
+
+                <!-- Previous / next buttons -->
+                <button type="button" class="slide-btn prev" id="slide-prev" aria-label="Previous slide">&#10094;</button>
+                <button type="button" class="slide-btn next" id="slide-next" aria-label="Next slide">&#10095;</button>
+
+                <!-- Timer bar that shows when the next slide will appear -->
+                <div class="slide-timer"><div id="slide-timer-bar" class="slide-timer-bar"></div></div>
+            </div>
+
+            <!-- Dots -->
+            <div class="dots" id="dots">
+                <button type="button" class="dot active" aria-label="Show slide 1"></button>
+                <button type="button" class="dot" aria-label="Show slide 2"></button>
+                <button type="button" class="dot" aria-label="Show slide 3"></button>
+            </div>
+        </section>
+
+        <!-- ================= 6. PROGRESS BARS (skills) ================= -->
+        <section id="skills" class="section">
+            <div class="section-head">
+                <p class="eyebrow">Skills</p>
+                <h2>What I Am Learning</h2>
+                <p class="section-sub">My current skill levels. The bars fill up when you scroll here.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-list">
+                    <div class="skill">
+                        <div class="skill-info"><span>HTML5</span><span class="skill-value" data-target="90">0%</span></div>
+                        <div class="progress-container"><div class="progress-bar" data-width="90"></div></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-info"><span>CSS3</span><span class="skill-value" data-target="85">0%</span></div>
+                        <div class="progress-container"><div class="progress-bar" data-width="85"></div></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-info"><span>JavaScript</span><span class="skill-value" data-target="70">0%</span></div>
+                        <div class="progress-container"><div class="progress-bar" data-width="70"></div></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-info"><span>Responsive Design</span><span class="skill-value" data-target="80">0%</span></div>
+                        <div class="progress-container"><div class="progress-bar" data-width="80"></div></div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-info"><span>Git &amp; GitHub</span><span class="skill-value" data-target="65">0%</span></div>
+                        <div class="progress-container"><div class="progress-bar" data-width="65"></div></div>
+                    </div>
+                </div>
+
+                <!-- Course completion progress -->
+                <div class="course-card">
+                    <h3>CSF3133 Lab Progress</h3>
+                    <p>Labs completed this semester</p>
+                    <div class="ring" id="course-ring" style="--value: 0">
+                        <span id="course-percent">0%</span>
+                    </div>
+                    <ol class="lab-list">
+                        <li>HTML Basics</li>
+                        <li>Tables, Forms &amp; Semantics</li>
+                        <li>HTML5 Forms</li>
+                        <li>CSS Part 1</li>
+                        <li>CSS Part 2</li>
+                        <li>JavaScript</li>
+                        <li>HTML, CSS &amp; JavaScript</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. COLLAPSIBLE SECTION (FAQ) ================= -->
+        <section id="faq" class="section section-alt">
+            <div class="section-head">
+                <p class="eyebrow">FAQ</p>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="accordion">
+                <div class="acc-item">
+                    <button type="button" class="collapsible" aria-expanded="false">
+                        What tools do you use to build websites?
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="content">
+                        <p>I write my code in Visual Studio Code, test it in Google Chrome with the Developer Tools (F12), and keep every project on GitHub. I also check my pages with the W3C HTML and CSS validators.</p>
+                    </div>
+                </div>
+                <div class="acc-item">
+                    <button type="button" class="collapsible" aria-expanded="false">
+                        Which programming languages do you know?
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="content">
+                        <p>For the web, I use HTML for structure, CSS for styling and layout, and JavaScript for interactivity. I am also learning other languages in my Computer Science course.</p>
+                    </div>
+                </div>
+                <div class="acc-item">
+                    <button type="button" class="collapsible" aria-expanded="false">
+                        What is the study group about?
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="content">
+                        <p>It is a small weekly group for UMT students who want to practise web development together. We share lab tips, debug code together and build mini projects every month.</p>
+                    </div>
+                </div>
+                <div class="acc-item">
+                    <button type="button" class="collapsible" aria-expanded="false">
+                        How was this homepage built?
+                        <span class="acc-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="content">
+                        <p>This page uses only HTML, one external CSS file and one external JavaScript file. It combines all seven Lab 7 components: transparent image text, a form on an image, side navigation, an automatic slideshow, a profile card, progress bars and collapsible sections.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. FORM ON IMAGE (sign-up) ================= -->
+        <section id="join" class="join">
+            <img src="join-bg.jpg" alt="Tropical beach at sunset" class="join-bg">
+            <div class="join-inner">
+                <div class="join-text">
+                    <p class="eyebrow light">Join</p>
+                    <h2>Join My Web Dev Study Group</h2>
+                    <p>Learn HTML, CSS and JavaScript together with other UMT students. Every week, one hour, one mini project.</p>
+                </div>
+
+                <div class="form-container">
+                    <h3>Sign Up</h3>
+                    <form id="signup-form" novalidate>
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="Enter your name" autocomplete="name">
+                            <small class="error" id="fullname-error"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email">
+                            <small class="error" id="email-error"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password">
+                            <small class="error" id="password-error"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm">Confirm Password</label>
+                            <input type="password" id="confirm" name="confirm" placeholder="Re-enter password" autocomplete="new-password">
+                            <small class="error" id="confirm-error"></small>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                        <p id="form-success" class="form-success" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer">
+            <p>&copy; <span id="year">2026</span> Muhammad Nabil Bin Taha &bull; S80306 &bull; CSF3133 Group K3</p>
+            <a href="#home" class="back-top">Back to top &#8593;</a>
+        </footer>
+    </main>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

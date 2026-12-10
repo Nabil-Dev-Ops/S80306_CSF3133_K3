@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+    Additional Lab Exercise 7 - Problem B: KampusFit Club Membership Page
+    Name   : Muhammad Nabil Bin Taha
+    Matric : S80306
+    Course : CSF3133 Web Development (Group K3)
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KampusFit Club | Membership</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="lab7_ExerB.css">
+</head>
+<body>
+
+    <!-- ===== 2. SIDE NAVIGATION (fixed on the left) ===== -->
+    <nav class="side-nav" aria-label="Page sections">
+        <p class="nav-logo">Kampus<span>Fit</span></p>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#coach">Coach</a>
+        <a href="#join">Join</a>
+    </nav>
+
+    <!-- All content sits to the right of the navigation, so it is never covered -->
+    <main class="main">
+
+        <!-- ===== 1. TRANSPARENT IMAGE TEXT (banner) ===== -->
+        <section id="home" class="banner">
+            <img src="kampusfit-banner.jpg" alt="Students working out in the campus gym">
+            <div class="banner-text">
+                <h1>KampusFit Club</h1>
+                <p>Stronger together, one workout at a time.</p>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section id="about" class="section">
+            <h2>About the Club</h2>
+            <p class="lead">KampusFit is a student fitness club at Universiti Malaysia Terengganu. We train together every week, help beginners build healthy habits and join friendly campus competitions.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <h3>Weekly Sessions</h3>
+                    <p>Gym, running and HIIT classes every Monday, Wednesday and Saturday.</p>
+                </div>
+                <div class="feature">
+                    <h3>All Levels Welcome</h3>
+                    <p>No experience needed. Our coach plans every workout for your level.</p>
+                </div>
+                <div class="feature">
+                    <h3>Free for Members</h3>
+                    <p>Free gym access, club t-shirt and entry to the KampusFit Fun Run.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 3. PROFILE CARD (coach) ===== -->
+        <section id="coach" class="section section-alt">
+            <h2>Meet the Coach</h2>
+
+            <div class="profile-card">
+                <img src="coach.jpg" alt="Coach Aina Sofea" class="profile-image">
+                <h3 class="profile-name">Coach Aina Sofea</h3>
+                <p class="profile-title">Head Coach &amp; Certified Personal Trainer</p>
+                <p class="profile-desc">Aina has 8 years of experience in strength training and running. She loves helping students reach their first fitness goal.</p>
+
+                <!-- Social media links -->
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                    <a href="#" aria-label="TikTok">TT</a>
+                </div>
+
+                <a href="#join" class="contact-btn">Contact</a>
+            </div>
+        </section>
+
+        <!-- ===== 4. FORM ON IMAGE (join) ===== -->
+        <section id="join" class="join">
+            <img src="kampusfit-join.jpg" alt="Running track at the university stadium" class="join-bg">
+
+            <div class="form-container">
+                <h2>Join KampusFit</h2>
+
+                <!-- ===== 5. PROGRESS BAR (above the form) ===== -->
+                <div class="progress-info">
+                    <span>Form completed</span>
+                    <span id="progress-text">0%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p id="progress-message" class="progress-message"></p>
+
+                <form id="join-form" action="#" method="post">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your e-mail" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g. 012-3456789" required>
+
+                    <label for="activity">Preferred Activity</label>
+                    <select id="activity" name="activity" required>
+                        <option value="">Choose an activity</option>
+                        <option value="gym">Gym &amp; Strength Training</option>
+                        <option value="running">Running</option>
+                        <option value="hiit">HIIT</option>
+                        <option value="yoga">Yoga &amp; Stretching</option>
+                    </select>
+
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 KampusFit Club, Universiti Malaysia Terengganu</p>
+        </footer>
+    </main>
+
+    <!-- External JavaScript -->
+    <script src="lab7_ExerB.js"></script>
+</body>
+</html>

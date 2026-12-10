@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoKampus Volunteer Day</title>
+    <!-- Part 2 (No. 8): all CSS moved into an external file -->
+    <link rel="stylesheet" href="lab7_ExerA.css">
+</head>
+<body>
+    <!--
+        Additional Lab Exercise 7 - Problem A: EcoKampus Volunteer Day
+        Name   : Muhammad Nabil Bin Taha
+        Matric : S80306
+        Course : CSF3133 Web Development (Group K3)
+
+        PART 1 - LIST OF ERRORS FOUND AND FIXED (line numbers refer to the ORIGINAL given code)
+
+        Error 1  (Line 8)  : .banner uses position: static, so the absolute banner text is placed
+                             relative to the page instead of the image. Fixed: position: relative.
+        Error 2  (Line 12) : background-color: rgb(0, 0, 0) is solid black, not transparent.
+                             Fixed: rgba(0, 0, 0, 0.5) for a semi-transparent background.
+        Error 3  (Line 39) : getElementsByClassName("slides") finds nothing because the class
+                             is "slide". Fixed: getElementsByClassName("slide").
+        Error 4  (Line 45) : slides[slideIndex] is out of range when slideIndex equals the number
+                             of slides (arrays start at 0). Fixed: slides[slideIndex - 1].
+        Error 5  (Line 46) : setTimeout(showSlides(), 3000) calls the function immediately and
+                             loops forever. Fixed: pass the function itself, setTimeout(showSlides, 3000).
+        Error 6  (Line 51) : getElementById("Join") returns null because the id is "join"
+                             (ids are case-sensitive). Fixed: getElementById("join").
+        Error 7  (Line 52) : progress less than or equal to 100 lets the value reach 110%.
+                             Fixed: progress less than 100.
+        Error 8  (Line 54) : style.width = progress has no unit, so the browser ignores it.
+                             Fixed: progress + "%".
+        Error 9  (Line 58) : querySelector("collapsible") looks for a tag named collapsible.
+                             Fixed: querySelector(".collapsible") with a dot for the class.
+        Error 10 (Line 61) : if (panel.style.display = "block") assigns instead of compares, so the
+                             answer can never open. Fixed: comparison with ===.
+    -->
+
+    <!-- ===== Part 2 (No. 5): fixed vertical side navigation ===== -->
+    <nav class="side-nav" aria-label="Page sections">
+        <p class="nav-logo">Eco<span>Kampus</span></p>
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#progress">Registration</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+
+    <!-- Main content is pushed to the right so the side navigation does not cover it -->
+    <main class="main">
+
+        <!-- ===== Banner with transparent image text ===== -->
+        <section id="home" class="banner">
+            <img src="banner.jpg" alt="Students cleaning the beach">
+            <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+        </section>
+
+        <!-- ===== Automatic slideshow ===== -->
+        <section id="gallery" class="section">
+            <h2>Activity Gallery</h2>
+            <div class="slideshow">
+                <div class="slide"><img src="photo1.jpg" alt="Beach clean-up"></div>
+                <div class="slide"><img src="photo2.jpg" alt="Tree planting"></div>
+                <div class="slide"><img src="photo3.jpg" alt="Recycling booth"></div>
+            </div>
+        </section>
+
+        <!-- ===== Volunteer registration progress bar ===== -->
+        <section id="progress" class="section">
+            <h2>Volunteer Registration Progress</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="bar"></div>
+            </div>
+            <!-- Part 2 (No. 6): percentage text and "full" message -->
+            <p class="progress-text"><span id="percent">0%</span> of volunteer slots filled</p>
+            <p id="full-message" class="full-message"></p>
+            <button type="button" id="join" class="btn">Join as Volunteer</button>
+            <!-- Part 2 (No. 6): Reset button -->
+            <button type="button" id="reset" class="btn btn-reset">Reset</button>
+        </section>
+
+        <!-- ===== FAQ (collapsible) ===== -->
+        <section id="faq" class="section">
+            <h2>Frequently Asked Questions</h2>
+            <button type="button" class="collapsible">Who can join?</button>
+            <div class="content"><p>All UMT students are welcome.</p></div>
+
+            <!-- Part 2 (No. 7): two more questions -->
+            <button type="button" class="collapsible">What should I bring?</button>
+            <div class="content"><p>Bring a water bottle, a hat and comfortable shoes. Gloves, bags and tools will be provided.</p></div>
+
+            <button type="button" class="collapsible">Will I get a certificate?</button>
+            <div class="content"><p>Yes. Every volunteer will receive an e-certificate and merit points after the event.</p></div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 EcoKampus Club, Universiti Malaysia Terengganu</p>
+        </footer>
+    </main>
+
+    <!-- Part 2 (No. 8): all JavaScript moved into an external file -->
+    <script src="lab7_ExerA.js"></script>
+</body>
+</html>
