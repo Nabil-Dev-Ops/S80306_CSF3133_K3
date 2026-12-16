@@ -1,0 +1,277 @@
+/* =====================================================================
+   Additional Lab Exercise 8 - Problem B: TechZone Gadget Store
+   ExerB_theme.css (originally css/theme.css) - fixed (Part 1) and extended (Part 2) theme file.
+   It is linked AFTER Bootstrap in store.html so these rules win.
+   Name : Muhammad Nabil Bin Taha (S80306) - CSF3133 Group K3
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Theme variables
+   FIX Error 16 (Line 1): "root" -> ":root" (the selector needs the colon).
+   FIX Error 17 (Line 2): missing semicolon after the colour value.
+   FIX Error 21 (Line 2): Bootstrap also reads --bs-primary-rgb, so it is
+   set too, otherwise bg-primary keeps the default blue.
+   The brand colour now matches Figure B1 (purple with a yellow accent).
+   --------------------------------------------------------------------- */
+:root {
+    --tz-primary: #6D28D9;          /* TechZone purple */
+    --tz-primary-dark: #4C1D95;
+    --tz-accent: #FBBF24;           /* yellow buttons and underline */
+    --tz-accent-dark: #F59E0B;
+    --tz-light: #F5F3FF;            /* light lavender sections */
+    --tz-heading-font: "Montserrat", "Segoe UI", Arial, sans-serif;
+
+    --bs-primary: #6D28D9;
+    --bs-primary-rgb: 109, 40, 217;
+    --bs-body-font-family: "Inter", Arial, sans-serif;
+    --bs-body-color: #1F2937;
+    --bs-link-color: #6D28D9;
+    --bs-link-color-rgb: 109, 40, 217;
+    --bs-link-hover-color: #4C1D95;
+    --bs-link-hover-color-rgb: 76, 29, 149;
+}
+
+/* Smooth scrolling for the navbar links; sections stop below the sticky navbar */
+html {
+    scroll-behavior: smooth;
+}
+
+header,
+section {
+    scroll-margin-top: 64px;
+}
+
+/* ---------------------------------------------------------------------
+   2. Typography (Part 2, step 10)
+   Second Google Font (Montserrat) for the headings and
+   line-height 1.6 for every paragraph.
+   --------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+.navbar-brand {
+    font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    font-weight: 700;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------------
+   3. Navigation bar
+   FIX Error 18 (Line 7): "centre" -> "center" (CSS uses US spelling).
+   --------------------------------------------------------------------- */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.navbar .nav-link {
+    border-bottom: 2px solid transparent;
+    font-weight: 600;
+}
+
+/* Part 2, step 8: the current link has its own colour and underline */
+.navbar .nav-link.active {
+    border-bottom-color: var(--tz-accent);
+    color: var(--tz-accent);
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff;
+}
+
+/* Cart button and its counter badge */
+.cart-btn .badge {
+    font-size: 0.7rem;
+}
+
+/* ---------------------------------------------------------------------
+   4. Branded buttons (yellow accent)
+   The original "btn-primary-btn" class did not exist in Bootstrap.
+   --------------------------------------------------------------------- */
+.btn-accent {
+    border: 0;
+    background-color: var(--tz-accent);
+    color: #1F2937;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background-color: var(--tz-accent-dark);
+    color: #1F2937;
+    transform: translateY(-1px);
+}
+
+/* Short "Added" feedback on the Add to Cart button (store.js) */
+.btn-accent.added {
+    background-color: #22C55E;
+    color: #ffffff;
+}
+
+/* Bootstrap's primary button follows the brand colour */
+.btn-primary {
+    --bs-btn-bg: #6D28D9;
+    --bs-btn-border-color: #6D28D9;
+    --bs-btn-hover-bg: #4C1D95;
+    --bs-btn-hover-border-color: #4C1D95;
+    --bs-btn-active-bg: #4C1D95;
+    --bs-btn-active-border-color: #4C1D95;
+}
+
+/* ---------------------------------------------------------------------
+   5. Header with a cover background (Part 2, step 7)
+   --------------------------------------------------------------------- */
+.store-header {
+    padding: 70px 0;
+    color: #ffffff;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500' preserveAspectRatio='none'%3E%3Ccircle cx='1100' cy='60' r='220' fill='%23ffffff' fill-opacity='0.05'/%3E%3Ccircle cx='80' cy='480' r='180' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E"),
+        linear-gradient(120deg, #2E1065 0%, #4C1D95 45%, #6D28D9 100%);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.store-header h1 {
+    font-size: calc(2rem + 1.5vw);
+}
+
+/* Readable white text on the dark background */
+.store-header p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.1rem;
+}
+
+/* ---------------------------------------------------------------------
+   6. Section headings
+   --------------------------------------------------------------------- */
+.section {
+    padding: 64px 0;
+}
+
+.section-light {
+    background-color: var(--tz-light);
+}
+
+.section-title {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--tz-accent);
+    color: var(--tz-primary-dark);
+}
+
+/* ---------------------------------------------------------------------
+   7. Product cards
+   FIX Error 19 (Line 10): missing semicolon after "20px".
+   FIX Error 20 (Line 13): ":hovered" -> ":hover" (real pseudo-class).
+   --------------------------------------------------------------------- */
+.card {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Cards lift on hover */
+.card:hover {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+}
+
+/* Picture area with a gradient and a centred icon */
+.product-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 160px;
+    background-size: cover;
+}
+
+.img-mouse {
+    background-image: linear-gradient(135deg, #C4B5FD 0%, #6D28D9 100%);
+}
+
+.img-hub {
+    background-image: linear-gradient(135deg, #FBBF24 0%, #6D28D9 100%);
+}
+
+.img-stand {
+    background-image: linear-gradient(135deg, #A5B4FC 0%, #1E1B4B 100%);
+}
+
+.product-price {
+    color: var(--tz-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+   8. Contact form focus colour
+   --------------------------------------------------------------------- */
+.form-control:focus {
+    border-color: #A78BFA;
+    box-shadow: 0 0 0 0.25rem rgba(109, 40, 217, 0.2);
+}
+
+/* ---------------------------------------------------------------------
+   9. Cart modal
+   --------------------------------------------------------------------- */
+.cart-header {
+    background-color: var(--tz-primary);
+    color: #ffffff;
+}
+
+.qty-btn {
+    width: 30px;
+    padding: 0.1rem 0;
+}
+
+/* ---------------------------------------------------------------------
+   10. Footer (Part 2, step 12)
+   --------------------------------------------------------------------- */
+footer {
+    padding: 40px 20px 20px;
+    background-color: #1E1B4B;
+    color: #ffffff;
+    text-align: center;
+}
+
+footer a {
+    color: #DDD6FE;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--tz-accent);
+}
+
+footer .footer-links a {
+    margin: 0 0.6rem;
+}
+
+footer small {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------------------------------------------------------------------
+   11. Small screens
+   --------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .navbar .nav-link {
+        border-bottom: 0;
+    }
+
+    .store-header {
+        text-align: center;
+    }
+}

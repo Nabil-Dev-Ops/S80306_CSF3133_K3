@@ -1,0 +1,372 @@
+/* =====================================================================
+   Additional Lab Exercise 8 - Problem A: Pantai Permai Resort
+   ExerA_theme.css - brand theme loaded AFTER Bootstrap 5 so it can override it
+   Name : Muhammad Nabil Bin Taha (S80306) - CSF3133 Group K3
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Brand variables + Bootstrap variable overrides (:root block)
+   --------------------------------------------------------------------- */
+:root {
+    /* Pantai Permai brand palette (suggested colour codes) */
+    --brand: #0E7490;            /* sea teal */
+    --brand-dark: #0B3C49;       /* navbar hover, footer */
+    --brand-sand: #FDF6E7;       /* sand background */
+    --brand-accent: #F2B544;     /* buttons, underline */
+    --brand-accent-dark: #DE9E26;
+    --heading-font: "Playfair Display", Georgia, serif;
+
+    /* Bootstrap overrides */
+    --bs-primary: #0E7490;
+    --bs-primary-rgb: 14, 116, 144;
+    --bs-body-font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    --bs-body-color: #22333B;
+    --bs-body-color-rgb: 34, 51, 59;
+    --bs-link-color: #0E7490;
+    --bs-link-color-rgb: 14, 116, 144;
+    --bs-link-hover-color: #0B3C49;
+    --bs-link-hover-color-rgb: 11, 60, 73;
+    --bs-border-radius: 0.6rem;
+}
+
+/* Brand font (Google Font) for all headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+.display-4,
+.navbar-brand {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+}
+
+p {
+    line-height: 1.65;
+}
+
+/* ---------------------------------------------------------------------
+   2. Branded buttons (own classes)
+   --------------------------------------------------------------------- */
+.btn-brand {
+    padding: 0.6rem 1.4rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: var(--brand-accent);
+    color: var(--brand-dark);
+    font-weight: 700;
+    box-shadow: 0 6px 14px -8px rgba(11, 60, 73, 0.8);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    background-color: var(--brand-accent-dark);
+    color: var(--brand-dark);
+    transform: translateY(-2px);
+}
+
+.btn-brand-sm {
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+}
+
+/* Bootstrap primary button follows the sea-teal brand colour */
+.btn-primary {
+    --bs-btn-bg: #0E7490;
+    --bs-btn-border-color: #0E7490;
+    --bs-btn-hover-bg: #0B3C49;
+    --bs-btn-hover-border-color: #0B3C49;
+    --bs-btn-active-bg: #0B3C49;
+    --bs-btn-active-border-color: #0B3C49;
+}
+
+/* ---------------------------------------------------------------------
+   3. Sticky navigation bar
+   --------------------------------------------------------------------- */
+.navbar-brand-bar {
+    background-color: var(--brand);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Added by theme.js after the page scrolls */
+.navbar-brand-bar.scrolled {
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55);
+}
+
+.navbar-brand-bar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffffff;
+    font-size: 1.3rem;
+}
+
+.navbar-brand-bar .nav-link {
+    margin: 0 0.2rem;
+    border-bottom: 2px solid transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+}
+
+.navbar-brand-bar .nav-link:hover {
+    color: #ffffff;
+}
+
+/* Current link: accent colour with an underline */
+.navbar-brand-bar .nav-link.active {
+    border-bottom-color: var(--brand-accent);
+    color: var(--brand-accent);
+}
+
+.navbar-brand-bar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------------------------------------------------------------------
+   4. Hero carousel (backgrounds use background-size: cover)
+   --------------------------------------------------------------------- */
+.hero-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 78vh;
+    padding: 4rem 1rem;
+    color: #ffffff;
+    text-align: center;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Wave picture (inline SVG) on top of a gradient for each slide */
+.slide-sea {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' fill-opacity='0.08' d='M0 224 C240 160 480 288 720 240 C960 192 1200 128 1440 192 V320 H0 Z'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, #1290B0 0%, #0E7490 45%, #0B3C49 100%);
+}
+
+.slide-sunrise {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0 256 C320 192 640 304 960 240 C1200 192 1320 224 1440 208 V320 H0 Z'/%3E%3C/svg%3E"),
+        linear-gradient(170deg, #F2B544 0%, #D9822B 30%, #0E7490 70%, #0B3C49 100%);
+}
+
+.slide-island {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' fill-opacity='0.08' d='M0 192 C360 272 720 160 1080 224 C1260 256 1350 240 1440 224 V320 H0 Z'/%3E%3C/svg%3E"),
+        linear-gradient(140deg, #22A3A3 0%, #0E7490 50%, #0B3C49 100%);
+}
+
+/* White hero text with a dark text-shadow */
+.hero-slide h1,
+.hero-slide p {
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hero-slide p {
+    font-size: 1.15rem;
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 34px;
+    height: 4px;
+}
+
+/* ---------------------------------------------------------------------
+   5. Sections and headings
+   --------------------------------------------------------------------- */
+.section {
+    padding: 80px 0;
+}
+
+.section-sand {
+    background-color: var(--brand-sand);
+}
+
+/* Heading with an accent underline */
+.section-title {
+    margin-bottom: 1.75rem;
+    color: var(--brand-dark);
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 0.6rem;
+    border-radius: 2px;
+    background-color: var(--brand-accent);
+}
+
+.section-title.text-center::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-stat {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: var(--brand-sand);
+    text-align: center;
+}
+
+.about-stat strong {
+    display: block;
+    color: var(--brand);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.8rem;
+}
+
+/* ---------------------------------------------------------------------
+   6. Room cards
+   --------------------------------------------------------------------- */
+.room-card {
+    border: 1px solid rgba(14, 116, 144, 0.15);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 30px -18px rgba(11, 60, 73, 0.6);
+}
+
+.room-card.featured {
+    border: 2px solid var(--brand);
+}
+
+/* Picture area (CSS gradient instead of a photo) */
+.room-img {
+    height: 170px;
+    background-size: cover;
+}
+
+.room-garden {
+    background-image: linear-gradient(160deg, #A7DCE6 0%, #4BA7B9 55%, #0E7490 100%);
+}
+
+.room-sea {
+    background-image: linear-gradient(140deg, #F2B544 0%, #8FA77A 50%, #0E7490 100%);
+}
+
+.room-chalet {
+    background-image: linear-gradient(150deg, #CBE9EE 0%, #5C93A3 50%, #0B3C49 100%);
+}
+
+.room-card .card-footer {
+    background-color: #ffffff;
+}
+
+.room-price {
+    font-weight: 700;
+}
+
+.badge-accent {
+    background-color: var(--brand-accent);
+    color: var(--brand-dark);
+}
+
+/* Accordion in the brand colours */
+.accordion-button:not(.collapsed) {
+    background-color: #E3F2F5;
+    color: var(--brand-dark);
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+}
+
+/* ---------------------------------------------------------------------
+   7. Booking form
+   --------------------------------------------------------------------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #6CB8CB;
+    box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+.estimate {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--brand-accent);
+    border-radius: 0.5rem;
+    background-color: var(--brand-sand);
+}
+
+/* ---------------------------------------------------------------------
+   8. Offer modal
+   --------------------------------------------------------------------- */
+.offer-header {
+    background-image: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: #ffffff;
+}
+
+.offer-code {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 2px dashed var(--brand-accent);
+    border-radius: 0.5rem;
+    color: var(--brand-dark);
+    font-family: Consolas, monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+/* ---------------------------------------------------------------------
+   9. Footer
+   --------------------------------------------------------------------- */
+.site-footer {
+    padding: 56px 0 24px;
+    background-color: var(--brand-dark);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.site-footer h2 {
+    margin-bottom: 0.9rem;
+    color: #ffffff;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer a:hover {
+    color: var(--brand-accent);
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------
+   10. Responsive adjustments
+   --------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .navbar-brand-bar .nav-link {
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-slide {
+        min-height: 62vh;
+    }
+
+    .section {
+        padding: 56px 0;
+    }
+}

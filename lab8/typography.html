@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+    Lab Module 8 - 8.5 Bootstrap Text / Typography (8.5.1 - 8.5.9)
+    Name: Muhammad Nabil Bin Taha (S80306) - CSF3133 Group K3
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Text and Typography</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container my-5">
+        <h1 class="display-5 mb-4">8.5 Bootstrap Text / Typography</h1>
+
+        <!-- 8.5.1 Headings -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.1 Headings</h2>
+            <p class="h1">Heading 1</p>
+            <p class="h2">Heading 2</p>
+            <p class="h3">Heading 3</p>
+            <p class="h4">Heading 4</p>
+            <p class="h5">Heading 5</p>
+            <p class="h6">Heading 6</p>
+        </section>
+
+        <!-- 8.5.2 Display Headings -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.2 Display Headings</h2>
+            <p class="display-1">Display 1</p>
+            <p class="display-2">Display 2</p>
+            <p class="display-3">Display 3</p>
+            <p class="display-4">Display 4</p>
+            <p class="display-5">Display 5</p>
+            <p class="display-6">Display 6</p>
+        </section>
+
+        <!-- 8.5.3 Inline Text Elements -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.3 Inline Text Elements</h2>
+            <ul>
+                <li><strong>Bold text</strong> with &lt;strong&gt; or <span class="fw-bold">.fw-bold</span></li>
+                <li><em>Italic text</em> with &lt;em&gt; or <span class="fst-italic">.fst-italic</span></li>
+                <li><small>Small text</small> with &lt;small&gt; or <span class="fs-6">.fs-6</span></li>
+                <li><u>Underlined text</u> with &lt;u&gt;</li>
+                <li><s>Strikethrough text</s> with &lt;s&gt;</li>
+                <li><code>Monospace</code> with &lt;code&gt; or <span class="font-monospace">.font-monospace</span></li>
+            </ul>
+            <p class="text-start">Left-aligned text.</p>
+            <p class="text-center">Center-aligned text.</p>
+            <p class="text-end">Right-aligned text.</p>
+        </section>
+
+        <!-- 8.5.4 Text Color and Background -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.4 Text Color and Background</h2>
+            <p class="text-primary">.text-primary</p>
+            <p class="text-success">.text-success</p>
+            <p class="text-danger">.text-danger</p>
+            <p class="text-warning">.text-warning</p>
+            <p class="text-info">.text-info</p>
+            <p class="text-dark">.text-dark</p>
+            <p class="text-body">.text-body</p>
+            <p class="text-muted">.text-muted</p>
+            <p class="text-white bg-dark p-1">.text-white</p>
+            <p class="text-black-50">.text-black-50</p>
+            <p class="bg-primary text-white p-2">Primary background (.bg-primary)</p>
+            <p class="bg-success text-white p-2">Success background (.bg-success)</p>
+            <p class="bg-warning text-dark p-2">Text with background color.</p>
+        </section>
+
+        <!-- 8.5.5 Text Wrapping and Overflow -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.5 Text Wrapping and Overflow</h2>
+            <div class="text-nowrap bg-light border mb-2" style="width: 8rem;">This text will not wrap.</div>
+            <div class="text-truncate bg-light border mb-2" style="width: 200px;">This text will truncate if it is too long to fit in the available width.</div>
+            <div class="text-break bg-light border">ThisIsAReallyLongWordThatWillBreakOntoANewLineThisIsAReallyLongWordThatWillBreakOntoANewLine.</div>
+        </section>
+
+        <!-- 8.5.6 Font Size -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.6 Font Size</h2>
+            <p class="fs-1">Large text (.fs-1)</p>
+            <p class="fs-3">Medium text (.fs-3)</p>
+            <p class="fs-6">Small text (.fs-6)</p>
+        </section>
+
+        <!-- 8.5.7 Font Weight and Style -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.7 Font Weight and Style</h2>
+            <p class="fw-bold">Bold text</p>
+            <p class="fw-normal">Normal weight text</p>
+            <p class="fw-light fst-italic">Light and italic text</p>
+            <p class="fst-normal">Normal style text</p>
+        </section>
+
+        <!-- 8.5.8 Line Height -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.8 Line Height</h2>
+            <p class="lh-1 bg-light p-2">.lh-1 &ndash; This paragraph has a small line height. Bootstrap makes it easy to change the space between lines of text.</p>
+            <p class="lh-sm bg-light p-2">.lh-sm &ndash; This paragraph has a small line height. Bootstrap makes it easy to change the space between lines of text.</p>
+            <p class="lh-base bg-light p-2">.lh-base &ndash; This paragraph has the base line height. Bootstrap makes it easy to change the space between lines of text.</p>
+            <p class="lh-lg bg-light p-2">.lh-lg &ndash; This text has a larger line height. Bootstrap makes it easy to change the space between lines of text.</p>
+        </section>
+
+        <!-- 8.5.9 Lists -->
+        <section class="mb-5">
+            <h2 class="border-bottom pb-2">8.5.9 Lists</h2>
+            <h3 class="h6">Unstyled List</h3>
+            <ul class="list-unstyled">
+                <li>Item 1</li>
+                <li>Item 2</li>
+            </ul>
+            <h3 class="h6">Inline List</h3>
+            <ul class="list-inline">
+                <li class="list-inline-item">Item 1</li>
+                <li class="list-inline-item">Item 2</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

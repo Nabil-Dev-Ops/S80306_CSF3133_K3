@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<!--
+    Lab Exercise 8 - Building a Themed Website for a Fictional Business
+    Company : FutureTech Solutions (IT consulting)
+    Page    : Home (introduction and company highlights)
+    Theme   : Bootswatch "Zephyr" (Bootstrap 5.3.3) + FutureTech branding (theme.css)
+    Name    : Muhammad Nabil Bin Taha (S80306) - CSF3133 Web Development, Group K3
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureTech Solutions | IT Consulting Malaysia</title>
+    <meta name="description" content="FutureTech Solutions offers IT strategy, cloud, cybersecurity and software development for Malaysian businesses.">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <!-- Theme CSS: Bootswatch Zephyr (downloaded Bootstrap theme) -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <!-- FutureTech brand customisation (colours, logo, components) -->
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR (fixed, collapses on small screens) ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top ft-navbar" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.svg" alt="FutureTech Solutions logo" width="38" height="38">
+                <span>FutureTech<small>SOLUTIONS</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a class="btn btn-gradient ms-lg-3" href="contact.html">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <span class="hero-badge">IT Consulting &bull; Kuala Terengganu, Malaysia</span>
+                    <h1 class="display-4">Technology that moves your business <span id="rotatingWord" class="rotating-word">forward</span></h1>
+                    <p class="lead my-4">FutureTech Solutions helps Malaysian SMEs plan, build and protect their digital
+                        systems &mdash; from cloud migration to cybersecurity and custom software.</p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                        <a href="services.html" class="btn btn-gradient btn-lg">Explore Services</a>
+                        <a href="contact.html" class="btn btn-outline-light btn-lg">Talk to an Expert</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <!-- Bootstrap progress bars inside a glass card -->
+                    <div class="hero-card text-start">
+                        <h2 class="h5 fw-bold mb-3">Live project status</h2>
+                        <p class="small mb-1 d-flex justify-content-between"><span>Cloud migration &ndash; Kedai Mesra</span><span>92%</span></p>
+                        <div class="progress mb-3" role="progressbar" aria-label="Cloud migration progress" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width: 92%"></div>
+                        </div>
+                        <p class="small mb-1 d-flex justify-content-between"><span>Security audit &ndash; Klinik Sihat</span><span>78%</span></p>
+                        <div class="progress mb-3" role="progressbar" aria-label="Security audit progress" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width: 78%"></div>
+                        </div>
+                        <p class="small mb-1 d-flex justify-content-between"><span>Booking app &ndash; Pulau Travel</span><span>64%</span></p>
+                        <div class="progress" role="progressbar" aria-label="Booking app progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width: 64%"></div>
+                        </div>
+                        <p class="small text-white-50 mt-3 mb-0">Updated daily by our delivery team.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= COMPANY HIGHLIGHTS (animated counters) ================= -->
+        <div class="stats-strip">
+            <div class="container">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box"><div class="counter text-gradient" data-target="120" data-suffix="+">0</div><p>Projects delivered</p></div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box"><div class="counter text-gradient" data-target="45" data-suffix="+">0</div><p>Happy clients</p></div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box"><div class="counter text-gradient" data-target="98" data-suffix="%">0</div><p>Client satisfaction</p></div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-box"><div class="counter text-gradient" data-target="24" data-suffix="/7">0</div><p>Support available</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= WHY FUTURETECH ================= -->
+        <section class="section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="eyebrow">Why FutureTech</span>
+                    <h2 class="section-title display-6">Your trusted technology partner</h2>
+                    <p class="text-body-secondary col-lg-7 mx-auto">We combine big-company expertise with small-company care,
+                        so every solution fits your budget and your goals.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 reveal">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-users" aria-hidden="true"></span>
+                            <h3>Certified experts</h3>
+                            <p>Our consultants hold AWS, Azure, CompTIA and CISSP certifications with real industry experience.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-shield" aria-hidden="true"></span>
+                            <h3>Security first</h3>
+                            <p>Every project follows PDPA guidelines and secure-by-design practices from day one.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-support" aria-hidden="true"></span>
+                            <h3>Local, 24/7 support</h3>
+                            <p>A friendly team in Terengganu that speaks your language and answers any time, day or night.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SERVICES PREVIEW ================= -->
+        <section class="section section-soft">
+            <div class="container">
+                <div class="d-md-flex justify-content-between align-items-end mb-5">
+                    <div>
+                        <span class="eyebrow">What we do</span>
+                        <h2 class="section-title display-6">Our core services</h2>
+                    </div>
+                    <a href="services.html" class="btn btn-outline-primary mt-3 mt-md-0">View all services</a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-strategy" aria-hidden="true"></span>
+                            <h3>IT Strategy &amp; Planning</h3>
+                            <p>Roadmaps that align technology spending with business goals.</p>
+                            <a href="services.html" class="link-arrow">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-cloud" aria-hidden="true"></span>
+                            <h3>Cloud Computing</h3>
+                            <p>Move to AWS, Azure or Google Cloud with zero downtime.</p>
+                            <a href="services.html" class="link-arrow">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-shield" aria-hidden="true"></span>
+                            <h3>Cybersecurity Consulting</h3>
+                            <p>Audits, penetration tests and staff awareness training.</p>
+                            <a href="services.html" class="link-arrow">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3 reveal">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-code" aria-hidden="true"></span>
+                            <h3>Software Development</h3>
+                            <p>Custom web and mobile apps built for the way you work.</p>
+                            <a href="services.html" class="link-arrow">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= WHO WE ARE (short about) ================= -->
+        <section class="section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 reveal">
+                        <img src="futuretech-about.jpg" class="img-fluid rounded-4 shadow" alt="FutureTech consultants planning a system architecture together">
+                    </div>
+                    <div class="col-lg-6 reveal">
+                        <span class="eyebrow">Who we are</span>
+                        <h2 class="section-title display-6">A young team with big ideas</h2>
+                        <p class="text-body-secondary">Founded in 2022 by UMT graduates, FutureTech Solutions started with one goal: make
+                            enterprise-grade technology affordable for local businesses. Today we support clinics, retailers,
+                            travel agencies and schools across the East Coast.</p>
+                        <ul class="check-list">
+                            <li>Honest advice &ndash; we only recommend what you need</li>
+                            <li>Fixed-price projects with clear milestones</li>
+                            <li>Training included so your team stays independent</li>
+                        </ul>
+                        <a href="about.html" class="btn btn-primary">More about us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HOW WE WORK ================= -->
+        <section class="section section-soft">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="eyebrow">How we work</span>
+                    <h2 class="section-title display-6">Four simple steps</h2>
+                </div>
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-lg-3 reveal">
+                        <span class="step-number">1</span>
+                        <h3 class="h5 fw-bold mt-3">Discover</h3>
+                        <p class="text-body-secondary">We listen and study your current systems.</p>
+                    </div>
+                    <div class="col-6 col-lg-3 reveal">
+                        <span class="step-number">2</span>
+                        <h3 class="h5 fw-bold mt-3">Design</h3>
+                        <p class="text-body-secondary">We plan a solution with a clear cost and timeline.</p>
+                    </div>
+                    <div class="col-6 col-lg-3 reveal">
+                        <span class="step-number">3</span>
+                        <h3 class="h5 fw-bold mt-3">Deliver</h3>
+                        <p class="text-body-secondary">We build, test and launch in small, safe stages.</p>
+                    </div>
+                    <div class="col-6 col-lg-3 reveal">
+                        <span class="step-number">4</span>
+                        <h3 class="h5 fw-bold mt-3">Support</h3>
+                        <p class="text-body-secondary">We monitor, maintain and improve after launch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TESTIMONIALS (Bootstrap carousel) ================= -->
+        <section class="section testimonial-section">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <span class="eyebrow">Testimonials</span>
+                    <h2 class="section-title display-6">What our clients say</h2>
+                </div>
+                <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Testimonial 1"></button>
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Testimonial 2"></button>
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Testimonial 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <figure class="testimonial">
+                                <span class="avatar mb-3">AR</span>
+                                <blockquote class="blockquote"><p>FutureTech moved our three branches to the cloud over one weekend. Monday morning, everything just worked.</p></blockquote>
+                                <figcaption class="text-white-50">Ahmad Rizal &bull; Owner, Kedai Mesra Mart</figcaption>
+                            </figure>
+                        </div>
+                        <div class="carousel-item">
+                            <figure class="testimonial">
+                                <span class="avatar mb-3">SL</span>
+                                <blockquote class="blockquote"><p>Their security audit found problems we never knew we had. Now our patient data is truly protected.</p></blockquote>
+                                <figcaption class="text-white-50">Dr. Siti Lina &bull; Director, Klinik Sihat</figcaption>
+                            </figure>
+                        </div>
+                        <div class="carousel-item">
+                            <figure class="testimonial">
+                                <span class="avatar mb-3">JT</span>
+                                <blockquote class="blockquote"><p>The booking app they built doubled our online sales in six months. Great team to work with!</p></blockquote>
+                                <figcaption class="text-white-50">Jason Tan &bull; Manager, Pulau Travel</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="pt-5"></div>
+
+        <!-- ================= CALL TO ACTION ================= -->
+        <section class="section pt-0">
+            <div class="container">
+                <div class="cta-band d-md-flex align-items-center justify-content-between gap-4 reveal">
+                    <div>
+                        <h2 class="fw-bold mb-2">Ready to move your business forward?</h2>
+                        <p class="mb-md-0">Book a free 30-minute consultation with a FutureTech expert.</p>
+                    </div>
+                    <a href="contact.html" class="btn btn-light btn-lg fw-semibold">Book a Free Call</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="ft-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="index.html" class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-bold fs-5">
+                        <img src="logo.svg" alt="" width="36" height="36"> FutureTech Solutions
+                    </a>
+                    <p>Smart, secure and scalable IT consulting for Malaysian businesses since 2022.</p>
+                    <div class="team-social">
+                        <a href="#" aria-label="LinkedIn" data-bs-toggle="tooltip" data-bs-title="LinkedIn">in</a>
+                        <a href="#" aria-label="GitHub" data-bs-toggle="tooltip" data-bs-title="GitHub">gh</a>
+                        <a href="#" aria-label="Facebook" data-bs-toggle="tooltip" data-bs-title="Facebook">fb</a>
+                        <a href="#" aria-label="Instagram" data-bs-toggle="tooltip" data-bs-title="Instagram">ig</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h2>Company</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2>Services</h2>
+                    <ul>
+                        <li><a href="services.html">IT Strategy &amp; Planning</a></li>
+                        <li><a href="services.html">Cloud Computing</a></li>
+                        <li><a href="services.html">Cybersecurity Consulting</a></li>
+                        <li><a href="services.html">Software Development</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h2>Newsletter</h2>
+                    <p>Monthly tech tips for growing businesses.</p>
+                    <!-- Newsletter form (handled in theme.js, shows a toast) -->
+                    <form id="newsletterForm" class="d-flex gap-2" novalidate>
+                        <div class="flex-grow-1">
+                            <label for="newsEmail" class="visually-hidden">Email address</label>
+                            <input type="email" id="newsEmail" class="form-control" placeholder="you@example.com" required>
+                            <div class="invalid-feedback">Enter a valid email.</div>
+                        </div>
+                        <button class="btn btn-gradient align-self-start" type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+                <span>&copy; <span class="current-year">2026</span> FutureTech Solutions. All rights reserved.</span>
+                <span>Lab Exercise 8 &bull; Muhammad Nabil Bin Taha (S80306) &bull; CSF3133 K3</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast message (used by the forms) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+        <div id="ftToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header">
+                <img src="logo.svg" class="me-2" width="20" height="20" alt="">
+                <strong class="me-auto">FutureTech Solutions</strong>
+                <small>just now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">Message</div>
+        </div>
+    </div>
+
+    <!-- Back-to-top button (shown by theme.js after scrolling) -->
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+    <!-- Theme JavaScript: Bootstrap bundle (includes Popper) + custom script -->
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

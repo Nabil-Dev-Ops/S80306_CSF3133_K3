@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+    Lab Module 8 - 8.7 Using Bootstrap Theme (step 4)
+    The default Bootstrap CDN links are replaced with the theme's own files:
+      bootstrap.min.css = downloaded Bootswatch "Zephyr" theme
+      theme.css         = theme customisation (step 5)
+      theme.js          = theme JavaScript
+    (Files are kept in one folder instead of css/ and js/ sub-folders.)
+    Name: Muhammad Nabil Bin Taha (S80306) - CSF3133 Group K3
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Theme Example</title>
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="pt-0">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">My Theme</a>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <h1>Welcome to My Themed Website</h1>
+        <p>This is an example of a page styled with a Bootstrap theme.</p>
+        <button type="button" class="btn btn-primary">Primary button (brand colour)</button>
+    </div>
+    <!-- Theme JavaScript -->
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

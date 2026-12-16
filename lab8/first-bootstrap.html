@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+    Lab Module 8 - 8.3 Create First Web Page with Bootstrap
+    Bootstrap 4.5.2 from CDN (MaxCDN) + jQuery + Popper, as shown in the module.
+    Name: Muhammad Nabil Bin Taha (S80306) - CSF3133 Group K3
+-->
+<html lang="en">
+<head>
+    <!-- 1. HTML5 doctype, lang attribute and character set -->
+    <meta charset="utf-8">
+    <!-- 2. Mobile-first: viewport meta tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Basic Bootstrap 4 Page</title>
+    <!-- 3. Link to CDN files (Bootstrap CSS, jQuery, Popper, Bootstrap JS) -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#">My Website</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item active"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="jumbotron text-center">
+        <h1>Welcome to My Website</h1>
+        <p>Professional IT consulting services</p>
+    </div>
+
+    <!-- Responsive Container -->
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Us</h2>
+            <p>We are a startup dedicated to providing innovative IT consulting solutions to businesses worldwide.</p>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <h2>Our Services</h2>
+            <ul>
+                <li>IT Strategy and Planning</li>
+                <li>Cloud Computing</li>
+                <li>Cybersecurity Consulting</li>
+                <li>Software Development</li>
+            </ul>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form>
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea class="form-control" id="message" rows="3" placeholder="Your message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 bg-dark text-white py-3">
+        <p>&copy; 2024 FutureTech Solutions. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<!--
+    Lab Exercise 8 - Building a Themed Website for a Fictional Business
+    Company : FutureTech Solutions (IT consulting)
+    Page    : Services (list of services offered)
+    Theme   : Bootswatch "Zephyr" (Bootstrap 5.3.3) + FutureTech branding (theme.css)
+    Name    : Muhammad Nabil Bin Taha (S80306) - CSF3133 Web Development, Group K3
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | FutureTech Solutions</title>
+    <meta name="description" content="IT strategy, cloud computing, cybersecurity, software development, data analytics and managed IT support.">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <!-- Theme CSS: Bootswatch Zephyr (downloaded Bootstrap theme) -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <!-- FutureTech brand customisation (colours, logo, components) -->
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR (fixed, collapses on small screens) ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top ft-navbar" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.svg" alt="FutureTech Solutions logo" width="38" height="38">
+                <span>FutureTech<small>SOLUTIONS</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a class="btn btn-gradient ms-lg-3" href="contact.html">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PAGE HEADER ================= -->
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Services</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mt-2">Our Services</h1>
+            <p class="lead mb-0 col-lg-8">End-to-end IT consulting &mdash; choose a category to explore what FutureTech can do for your business.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= SERVICE LIST WITH FILTER ================= -->
+        <section class="section">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <span class="eyebrow">What we offer</span>
+                    <h2 class="section-title display-6">Services built around you</h2>
+                </div>
+
+                <!-- Filter buttons (theme.js) -->
+                <div class="d-flex flex-wrap gap-2 justify-content-center mb-2" role="group" aria-label="Filter services">
+                    <button type="button" class="btn btn-outline-primary rounded-pill active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="btn btn-outline-primary rounded-pill" data-filter="strategy" aria-pressed="false">Strategy</button>
+                    <button type="button" class="btn btn-outline-primary rounded-pill" data-filter="cloud" aria-pressed="false">Cloud</button>
+                    <button type="button" class="btn btn-outline-primary rounded-pill" data-filter="security" aria-pressed="false">Security</button>
+                    <button type="button" class="btn btn-outline-primary rounded-pill" data-filter="development" aria-pressed="false">Development</button>
+                    <button type="button" class="btn btn-outline-primary rounded-pill" data-filter="support" aria-pressed="false">Support</button>
+                </div>
+                <p id="serviceCount" class="text-center text-body-secondary small mb-4" aria-live="polite">Showing 6 of 6 services</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4 service-item" data-category="strategy">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-strategy" aria-hidden="true"></span>
+                            <h3>IT Strategy &amp; Planning</h3>
+                            <p>A clear technology roadmap that supports your business goals and budget.</p>
+                            <button type="button" class="btn btn-link link-arrow p-0" data-bs-toggle="modal" data-bs-target="#serviceModal"
+                                data-title="IT Strategy &amp; Planning" data-value="strategy"
+                                data-detail="We review your current systems, interview key staff and produce a 12-month IT roadmap with priorities, costs and quick wins."
+                                data-points="Current IT health check|12-month roadmap and budget|Vendor and software selection|Quarterly review meetings">Learn more</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 service-item" data-category="cloud">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-cloud" aria-hidden="true"></span>
+                            <h3>Cloud Computing</h3>
+                            <p>Migrate, manage and optimise your systems on AWS, Azure or Google Cloud.</p>
+                            <button type="button" class="btn btn-link link-arrow p-0" data-bs-toggle="modal" data-bs-target="#serviceModal"
+                                data-title="Cloud Computing" data-value="cloud"
+                                data-detail="Our certified engineers move your servers, email and files to the cloud with careful planning, so your business keeps running during the move."
+                                data-points="Cloud readiness assessment|Zero-downtime migration|Backup and disaster recovery|Monthly cost optimisation">Learn more</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 service-item" data-category="security">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-shield" aria-hidden="true"></span>
+                            <h3>Cybersecurity Consulting</h3>
+                            <p>Find and fix weaknesses before attackers do, and stay PDPA compliant.</p>
+                            <button type="button" class="btn btn-link link-arrow p-0" data-bs-toggle="modal" data-bs-target="#serviceModal"
+                                data-title="Cybersecurity Consulting" data-value="security"
+                                data-detail="We test your network, websites and staff awareness, then give you a simple report with a step-by-step fix plan."
+                                data-points="Vulnerability scan and penetration test|PDPA compliance review|Phishing awareness training|Incident response plan">Learn more</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 service-item" data-category="development">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-code" aria-hidden="true"></span>
+                            <h3>Software Development</h3>
+                            <p>Custom web and mobile applications designed for your workflow.</p>
+                            <button type="button" class="btn btn-link link-arrow p-0" data-bs-toggle="modal" data-bs-target="#serviceModal"
+                                data-title="Software Development" data-value="development"
+                                data-detail="From booking systems to inventory apps, we design, build and launch software using modern, secure and maintainable technology."
+                                data-points="UI/UX design and prototypes|Responsive web and mobile apps|API and system integration|Testing and launch support">Learn more</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 service-item" data-category="strategy">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-data" aria-hidden="true"></span>
+                            <h3>Data Analytics &amp; BI</h3>
+                            <p>Turn your sales and operations data into clear, useful dashboards.</p>
+                            <button type="button" class="btn btn-link link-arrow p-0" data-bs-toggle="modal" data-bs-target="#serviceModal"
+                                data-title="Data Analytics &amp; BI" data-value="data"
+                                data-detail="We connect your data sources and build live dashboards so managers can make faster, better decisions."
+                                data-points="Data source integration|Power BI and Looker dashboards|KPI definition workshop|Staff training">Learn more</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 service-item" data-category="support">
+                        <div class="ft-card">
+                            <span class="ft-icon ico-support" aria-hidden="true"></span>
+                            <h3>Managed IT Support</h3>
+                            <p>A friendly helpdesk and proactive monitoring for a fixed monthly fee.</p>
+                            <button type="button" class="btn btn-link link-arrow p-0" data-bs-toggle="modal" data-bs-target="#serviceModal"
+                                data-title="Managed IT Support" data-value="support"
+                                data-detail="Our support team monitors your devices and servers around the clock and solves problems before they slow you down."
+                                data-points="24/7 helpdesk (phone, chat, email)|Remote and on-site support|Patch and antivirus management|Monthly health report">Learn more</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRICING (monthly / yearly switch) ================= -->
+        <section class="section section-soft">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="eyebrow">Pricing</span>
+                    <h2 class="section-title display-6">Managed IT packages</h2>
+                    <div class="d-inline-flex align-items-center gap-2 mt-2">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="billingSwitch">
+                            <label class="form-check-label" for="billingSwitch">Bill yearly</label>
+                        </div>
+                        <span id="saveBadge" class="badge bg-success d-none">Save 2 months</span>
+                    </div>
+                </div>
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-md-4 reveal">
+                        <div class="ft-card price-card position-relative">
+                            <h3 class="mt-0">Starter</h3>
+                            <p>For small shops and offices up to 10 users.</p>
+                            <p class="price" data-monthly="499" data-yearly="4,990">RM <span class="amount">499</span><small class="period">/month</small></p>
+                            <ul class="check-list my-4">
+                                <li>Helpdesk (office hours)</li>
+                                <li>Cloud backup 100 GB</li>
+                                <li>Antivirus for 10 devices</li>
+                                <li>Monthly report</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-outline-primary w-100">Choose Starter</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="ft-card price-card position-relative featured">
+                            <span class="badge bg-primary position-absolute top-0 start-50 translate-middle">Most popular</span>
+                            <h3 class="mt-0">Business</h3>
+                            <p>For growing companies up to 50 users.</p>
+                            <p class="price" data-monthly="1,299" data-yearly="12,990">RM <span class="amount">1,299</span><small class="period">/month</small></p>
+                            <ul class="check-list my-4">
+                                <li>24/7 helpdesk</li>
+                                <li>Cloud backup 1 TB</li>
+                                <li>Security monitoring</li>
+                                <li>Quarterly IT review</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-gradient w-100">Choose Business</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="ft-card price-card position-relative">
+                            <h3 class="mt-0">Enterprise</h3>
+                            <p>For multi-branch organisations.</p>
+                            <p class="price" data-monthly="2,999" data-yearly="29,990">RM <span class="amount">2,999</span><small class="period">/month</small></p>
+                            <ul class="check-list my-4">
+                                <li>Dedicated consultant</li>
+                                <li>Unlimited backup</li>
+                                <li>Annual penetration test</li>
+                                <li>On-site support</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-outline-primary w-100">Choose Enterprise</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FAQ (accordion) ================= -->
+        <section class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="text-center mb-4">
+                            <span class="eyebrow">FAQ</span>
+                            <h2 class="section-title display-6">Frequently asked questions</h2>
+                        </div>
+                        <div class="accordion" id="faq">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">How long does a typical project take?</button>
+                            </h3>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                                <div class="accordion-body">Small projects take 2&ndash;4 weeks. Larger cloud migrations or custom apps usually take 2&ndash;4 months. You get a full timeline before we start.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Do you work with businesses outside Terengganu?</button>
+                            </h3>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                <div class="accordion-body">Yes. We serve clients across Malaysia and most of our work can be done remotely. On-site visits are available on the East Coast and in Kuala Lumpur.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Can I cancel a managed IT package?</button>
+                            </h3>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                <div class="accordion-body">Monthly packages can be cancelled with 30 days notice. Yearly packages are paid upfront and include two free months.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Is the first consultation really free?</button>
+                            </h3>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                <div class="accordion-body">Yes. The first 30-minute call is free with no obligation. We will tell you honestly whether we can help.</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CALL TO ACTION ================= -->
+        <section class="section pt-0">
+            <div class="container">
+                <div class="cta-band d-md-flex align-items-center justify-content-between gap-4 reveal">
+                    <div>
+                        <h2 class="fw-bold mb-2">Ready to move your business forward?</h2>
+                        <p class="mb-md-0">Book a free 30-minute consultation with a FutureTech expert.</p>
+                    </div>
+                    <a href="contact.html" class="btn btn-light btn-lg fw-semibold">Book a Free Call</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= SERVICE DETAILS MODAL (filled by theme.js) ================= -->
+    <div class="modal fade" id="serviceModal" tabindex="-1" role="dialog" aria-labelledby="serviceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="serviceModalLabel">Service</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalDetail"></p>
+                    <h3 class="h6 fw-bold">What you get</h3>
+                    <ul id="modalPoints" class="check-list mb-0"></ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <a id="modalEnquire" href="contact.html" class="btn btn-gradient">Enquire now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="ft-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="index.html" class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-bold fs-5">
+                        <img src="logo.svg" alt="" width="36" height="36"> FutureTech Solutions
+                    </a>
+                    <p>Smart, secure and scalable IT consulting for Malaysian businesses since 2022.</p>
+                    <div class="team-social">
+                        <a href="#" aria-label="LinkedIn" data-bs-toggle="tooltip" data-bs-title="LinkedIn">in</a>
+                        <a href="#" aria-label="GitHub" data-bs-toggle="tooltip" data-bs-title="GitHub">gh</a>
+                        <a href="#" aria-label="Facebook" data-bs-toggle="tooltip" data-bs-title="Facebook">fb</a>
+                        <a href="#" aria-label="Instagram" data-bs-toggle="tooltip" data-bs-title="Instagram">ig</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h2>Company</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2>Services</h2>
+                    <ul>
+                        <li><a href="services.html">IT Strategy &amp; Planning</a></li>
+                        <li><a href="services.html">Cloud Computing</a></li>
+                        <li><a href="services.html">Cybersecurity Consulting</a></li>
+                        <li><a href="services.html">Software Development</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h2>Newsletter</h2>
+                    <p>Monthly tech tips for growing businesses.</p>
+                    <!-- Newsletter form (handled in theme.js, shows a toast) -->
+                    <form id="newsletterForm" class="d-flex gap-2" novalidate>
+                        <div class="flex-grow-1">
+                            <label for="newsEmail" class="visually-hidden">Email address</label>
+                            <input type="email" id="newsEmail" class="form-control" placeholder="you@example.com" required>
+                            <div class="invalid-feedback">Enter a valid email.</div>
+                        </div>
+                        <button class="btn btn-gradient align-self-start" type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+                <span>&copy; <span class="current-year">2026</span> FutureTech Solutions. All rights reserved.</span>
+                <span>Lab Exercise 8 &bull; Muhammad Nabil Bin Taha (S80306) &bull; CSF3133 K3</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast message (used by the forms) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+        <div id="ftToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header">
+                <img src="logo.svg" class="me-2" width="20" height="20" alt="">
+                <strong class="me-auto">FutureTech Solutions</strong>
+                <small>just now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">Message</div>
+        </div>
+    </div>
+
+    <!-- Back-to-top button (shown by theme.js after scrolling) -->
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+    <!-- Theme JavaScript: Bootstrap bundle (includes Popper) + custom script -->
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>
